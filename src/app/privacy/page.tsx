@@ -8,7 +8,7 @@ export default function PrivacyPage() {
           ← Back to WooSync
         </Link>
         <h1 className="mt-4 text-3xl font-bold text-white">Privacy Policy</h1>
-        <p className="mt-2 text-sm text-slate-400">Last updated: December 20, 2026</p>
+        <p className="mt-2 text-sm text-slate-400">Last updated: December 24, 2026</p>
 
         <div className="mt-8 space-y-8 text-sm leading-relaxed text-slate-300">
           <section>
@@ -92,7 +92,45 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-white">3. Data Retention &amp; Deletion</h2>
+            <h2 className="text-lg font-semibold text-white">
+              3. Data Sharing, Transfer &amp; Disclosure
+            </h2>
+            <p className="mt-2">
+              We do <strong className="text-white">not</strong> sell, rent, trade, or share Google
+              user data with any third parties, advertisers, or data brokers. Google user data is
+              transferred or disclosed only in the following limited circumstances strictly
+              necessary to operate the service:
+            </p>
+            <ul className="mt-3 list-disc space-y-2 pl-5">
+              <li>
+                <strong className="text-white">
+                  Your Configured WooCommerce Store (User-Initiated Transfer):
+                </strong>{' '}
+                When you explicitly initiate a sync action in Google Sheets™, selected spreadsheet
+                row data (such as product names, SKUs, prices, stock quantities, or order statuses)
+                is transmitted over HTTPS directly to the specific WooCommerce store REST API
+                endpoint configured by you in the WooSync sidebar.
+              </li>
+              <li>
+                <strong className="text-white">Cloud Infrastructure Providers:</strong> Our backend
+                uses trusted cloud hosting and database infrastructure providers (such as Vercel and
+                our encrypted cloud database provider) solely to route HTTPS sync requests in
+                volatile memory and store minimal account quota records (your Google account email
+                address and monthly sync count). These service providers are bound by strict
+                confidentiality and data security obligations and are prohibited from using data for
+                any other purpose.
+              </li>
+              <li>
+                <strong className="text-white">Legal Requirements:</strong> We may disclose limited
+                account information only if required to do so by applicable law, court order, or
+                valid governmental request, or to protect the rights, property, or safety of UDA
+                Apps and our users.
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="text-lg font-semibold text-white">4. Data Retention &amp; Deletion</h2>
             <ul className="mt-3 list-disc space-y-2 pl-5">
               <li>
                 <strong className="text-white">Google Spreadsheet &amp; Store Data:</strong> Not
@@ -146,7 +184,7 @@ export default function PrivacyPage() {
 
           <section>
             <h2 className="text-lg font-semibold text-white">
-              4. Google API Services User Data Policy &amp; AI/ML Disclosure
+              5. Google API Services User Data Policy &amp; AI/ML Disclosure
             </h2>
             <p className="mt-2">
               WooSync&apos;s use and transfer to any other app of information received from Google
@@ -170,7 +208,7 @@ export default function PrivacyPage() {
           </section>
 
           <section>
-            <h2 className="text-lg font-semibold text-white">5. Contact</h2>
+            <h2 className="text-lg font-semibold text-white">6. Contact</h2>
             <p className="mt-2">
               For privacy questions or data deletion requests, contact UDA Apps at{' '}
               <a href="mailto:appwudara2026@gmail.com" className="text-emerald-400 underline">
