@@ -1,6 +1,7 @@
 ﻿import { NextResponse } from 'next/server';
 import { checkAndConsumeQuota } from '../../../../lib/quota';
 import { wooRequest } from '../../../../lib/woo';
+import { verifyWooSyncLicense, WOOSYNC_PRO_URL } from '../../../../lib/gumroad';
 
 interface ProductUpdateInput {
   id: number;
@@ -22,18 +23,23 @@ export async function POST(req: Request) {
       consumerKey = '',
       consumerSecret = '',
       updates = [],
+      licenseKey = '',
     } = body || {};
 
     if (!Array.isArray(updates) || updates.length === 0) {
       return NextResponse.json({ error: 'No product rows to push.' }, { status: 400 });
     }
 
-    const quota = await checkAndConsumeQuota(email);
+    const isProLicense = await verifyWooSyncLicense(licenseKey);
+    const quota = isProLicense
+      ? { allowed: true, plan: 'pro' as const, used: 0, limit: 0 }
+      : await checkAndConsumeQuota(email);
+
     if (!quota.allowed) {
       return NextResponse.json(
         {
           error: `Monthly free limit reached (${quota.used}/${quota.limit} syncs). Upgrade to WooSync Pro for unlimited 2-way syncs.`,
-          upgradeUrl: 'https://woosync.resumeclimbai.com/#pricing',
+          upgradeUrl: WOOSYNC_PRO_URL,
           quota,
         },
         { status: 402 }
