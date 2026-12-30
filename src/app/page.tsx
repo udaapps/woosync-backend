@@ -1,5 +1,7 @@
 ﻿import Link from 'next/link';
 
+const GUMROAD_PRO_URL = 'https://wudara.gumroad.com/l/woosync-pro';
+
 export default function HomePage() {
   return (
     <main className="min-h-screen bg-slate-950 text-slate-100">
@@ -15,6 +17,14 @@ export default function HomePage() {
             <a href="#features" className="hover:text-white">Features</a>
             <a href="#pricing" className="hover:text-white">Pricing</a>
             <Link href="/privacy" className="hover:text-white">Privacy</Link>
+            <a
+              href={GUMROAD_PRO_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="rounded-lg bg-emerald-500 px-3.5 py-1.5 text-xs font-semibold text-slate-950 hover:bg-emerald-400"
+            >
+              Get Pro
+            </a>
           </nav>
         </div>
       </header>
@@ -24,7 +34,7 @@ export default function HomePage() {
           Google Sheets™ Add-on • Zero WordPress Plugins • REST API v3
         </div>
         <h1 className="mx-auto max-w-3xl text-4xl font-extrabold tracking-tight sm:text-5xl">
-          2-Way WooCommerce Sync Directly Inside Google Sheets
+          2-Way WooCommerce Sync Directly Inside Google Sheets™
         </h1>
         <p className="mx-auto mt-5 max-w-2xl text-lg text-slate-400">
           Pull your WooCommerce products and orders into a clean spreadsheet, bulk-edit prices,
@@ -59,7 +69,7 @@ export default function HomePage() {
           <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-6">
             <h3 className="text-lg font-bold text-white">2-Way Bulk Price &amp; Stock Push</h3>
             <p className="mt-2 text-sm text-slate-400">
-              Use Google Sheets formulas to adjust prices or inventory across dozens of products,
+              Use Google Sheets™ formulas to adjust prices or inventory across dozens of products,
               then batch-push updates straight to WooCommerce.
             </p>
           </div>
@@ -79,37 +89,50 @@ export default function HomePage() {
           Start free and upgrade anytime. 14-day money-back guarantee.
         </p>
         <div className="mt-10 grid gap-6 md:grid-cols-2">
-          <div className="rounded-2xl border border-slate-800 bg-slate-900/60 p-8">
-            <h3 className="text-xl font-bold">Free</h3>
-            <p className="mt-2 text-4xl font-extrabold">$0<span className="text-sm font-normal text-slate-400">/mo</span></p>
-            <ul className="mt-6 space-y-2 text-sm text-slate-300">
-              <li>• 15 sync runs per month</li>
-              <li>• Pull Products &amp; Orders (up to 100/page)</li>
-              <li>• 2-Way Bulk Product Updates</li>
-              <li>• Zero WordPress plugins required</li>
-            </ul>
-          </div>
-          <div className="rounded-2xl border border-emerald-500/60 bg-slate-900 p-8">
-            <div className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
-              For Growing Stores
+          <div className="flex flex-col justify-between rounded-2xl border border-slate-800 bg-slate-900/60 p-8">
+            <div>
+              <h3 className="text-xl font-bold">Free</h3>
+              <p className="mt-2 text-4xl font-extrabold">
+                $0<span className="text-sm font-normal text-slate-400">/mo</span>
+              </p>
+              <ul className="mt-6 space-y-2 text-sm text-slate-300">
+                <li>• 15 sync runs per month</li>
+                <li>• Pull Products &amp; Orders (up to 100/page)</li>
+                <li>• 2-Way Bulk Product Updates</li>
+                <li>• Zero WordPress plugins required</li>
+              </ul>
             </div>
-            <h3 className="mt-1 text-xl font-bold">Pro</h3>
-            <p className="mt-2 text-4xl font-extrabold">
-              $19<span className="text-sm font-normal text-slate-400">/mo</span>
-              <span className="ml-2 text-sm font-medium text-emerald-400">or $179/yr</span>
-            </p>
-            <ul className="mt-6 space-y-2 text-sm text-slate-300">
-              <li>• Unlimited Pull &amp; Push syncs</li>
-              <li>• Unlimited WooCommerce stores</li>
-              <li>• Priority email support</li>
-              <li>• 14-day refund guarantee</li>
-            </ul>
-            <a
-              href="mailto:appwudara2026@gmail.com?subject=WooSync%20Pro%20Upgrade"
-              className="mt-6 block w-full rounded-lg bg-emerald-500 py-2.5 text-center text-sm font-semibold text-slate-950 hover:bg-emerald-400"
-            >
-              Upgrade to Pro
-            </a>
+          </div>
+          <div className="flex flex-col justify-between rounded-2xl border border-emerald-500/60 bg-slate-900 p-8">
+            <div>
+              <div className="text-xs font-semibold uppercase tracking-wider text-emerald-400">
+                For Growing Stores
+              </div>
+              <h3 className="mt-1 text-xl font-bold">Pro</h3>
+              <p className="mt-2 text-4xl font-extrabold">
+                $19<span className="text-sm font-normal text-slate-400">/mo</span>
+                <span className="ml-2 text-sm font-medium text-emerald-400">or $179/yr</span>
+              </p>
+              <ul className="mt-6 space-y-2 text-sm text-slate-300">
+                <li>• Unlimited Pull &amp; Push syncs</li>
+                <li>• Unlimited WooCommerce stores</li>
+                <li>• Priority email support</li>
+                <li>• 14-day refund guarantee</li>
+              </ul>
+            </div>
+            <div>
+              <a
+                href={GUMROAD_PRO_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 block w-full rounded-lg bg-emerald-500 py-2.5 text-center text-sm font-semibold text-slate-950 hover:bg-emerald-400"
+              >
+                Upgrade to Pro
+              </a>
+              <p className="mt-2 text-center text-xs text-slate-400">
+                Instant License Key delivery • 14-day money-back guarantee
+              </p>
+            </div>
           </div>
         </div>
       </section>
@@ -117,11 +140,19 @@ export default function HomePage() {
       <footer className="border-t border-slate-800/80 py-8 text-center text-xs text-slate-500">
         <div className="mx-auto flex max-w-5xl flex-col items-center justify-between gap-4 px-6 sm:flex-row">
           <p>© 2026 UDA Apps • WooSync for Google Sheets™</p>
-          <div className="flex gap-6">
+          <div className="flex flex-wrap justify-center gap-6">
             <Link href="/privacy" className="hover:text-slate-300">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-slate-300">Terms of Service</Link>
             <Link href="/refund" className="hover:text-slate-300">Refund Policy</Link>
-            <a href="mailto:appwudara2026@gmail.com" className="hover:text-slate-300">Support</a>
+            <a href="mailto:support@resumeclimbai.com" className="hover:text-slate-300">Support</a>
+            <a
+              href="https://pdf.resumeclimbai.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hover:text-slate-300"
+            >
+              SheetPDF
+            </a>
           </div>
         </div>
       </footer>
